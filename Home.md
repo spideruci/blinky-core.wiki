@@ -61,7 +61,7 @@ Examples:
 `l` will trace only source line execution events while ignoring the whitelist.  
 `i` will trace only method invocation events while ignoring the whitelist.
 
-More information on the Blinky Arguments can be found in [here](https://github.com/spideruci/blinky/wiki/Execution-Traces) and [this](https://github.com/spideruci/blinky-core/blob/master/src/org/spideruci/analysis/dynamic/Profiler.java#L74-L196) method. 
+More information on the Blinky Arguments can be found in [here](https://github.com/spideruci/blinky/wiki/Execution-Traces) and [here](https://github.com/spideruci/blinky-core/blob/master/src/org/spideruci/analysis/dynamic/Profiler.java#L74-L196). 
 
 For example, if you want Blinky to calculate call depth, the command should be `java -Xbootclasspath/p:/*path to your blinky-core-0.0.1-SNAPSHOT-jar-with-dependencies.jar*/ -javaagent:/*path to your blinky-core-0.0.1-SNAPSHOT-jar-with-dependencies.jar*/=exl,calldepth`.
 
@@ -93,7 +93,7 @@ To use Blinky test your own program in Eclipse, you could:
 2. Click 'Run as'
 3. Click 'Run configuration'
 4. Choose the 'Arguments' tab
-5. Add the correct arguments to VM argument section. e.g. "-Xbootclasspath/p:/*path to your blinky-core-0.0.1-SNAPSHOT-jar-with-dependencies.jar*/ -javaagent:/*path to your blinky-core-0.0.1-SNAPSHOT-jar-with-dependencies.jar*/=exl,calldepth -noverify"
+5. Add the correct arguments to 'VM argument' section. e.g. "-Xbootclasspath/p:/*path to your blinky-core-0.0.1-SNAPSHOT-jar-with-dependencies.jar*/ -javaagent:/*path to your blinky-core-0.0.1-SNAPSHOT-jar-with-dependencies.jar*/=exl,calldepth -noverify"
 6. Click 'Apply' and run the program
 
 The steps should be similar to other IDE.
