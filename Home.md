@@ -31,7 +31,7 @@ The following is a basic structure of using `blinky` as a java-agent with the `j
 `java -Xbootclasspath/p:/*path to your blinky-core-0.0.1-SNAPSHOT-jar-with-dependencies.jar*/ -javaagent:/*path to your blinky-core-0.0.1-SNAPSHOT-jar-with-dependencies.jar*/=<arguments-to-blinky-java-agent> com.example.SystemUnderAnalysis`.
 
 #### Arguments to Blinky's Java Agent
-`<arguments-to-blinky-java-agent>` could be "0" or "A" or your desired combination of the listed characters e.g. "exl". Arguments will determine whether a corresponding trace event will be triggered. 
+`<arguments-to-blinky-java-agent>` could be "0" or "A" or your desired combination of the listed characters e.g. "exl". Arguments will determine whether a corresponding trace event will be monitered. 
 - `0` ... no execution tracing
 
 OR
@@ -68,4 +68,16 @@ For example, if you want Blinky to calculate call depth, the command should be `
 You also may need to add ` -noverify` behind the above command to run the code for [these](https://stackoverflow.com/questions/300639/use-of-noverify-when-launching-java-apps) reasons.
 
 **Attention**: The default profiler(the file that actually generates output) is an [empty profiler](https://github.com/spideruci/blinky-core/blob/master/src/org/spideruci/analysis/dynamic/api/EmptyProfiler.java). So there will only be 2 lines of meaningless output generated.
- 
+
+## GENERATE CUSTOMIZED OUTPUT
+So far, the blinky-core should be working correctly. However, to generate actual meaningful output, we need to write our own blinky profiler. This section is a simple guide on how to customize your own output.
+
+### Configure the Inclusion and Exclusion List of Package/Class
+This step is rather simple. In the [pom.xml](https://github.com/spideruci/blinky-core/blob/master/pom.xml#L112-L115), we can see that the system uses a .yaml as its configuration. Blinky will parse this file and inject the information to [these](https://github.com/spideruci/blinky-core/blob/master/src/org/spideruci/analysis/statik/instrumentation/Config.java#L9-L12) variables. 
+
+### Write Your Own Blinky Profiler
+The [pom.xml](https://github.com/spideruci/blinky-core/blob/master/pom.xml#L124-L127) also indicate which profiler the blinky is currently using. The default profiler is an empty profiler so it will not have any output. 
+
+The new profiler should extend the [IProfiler](https://github.com/spideruci/blinky-core/blob/master/src/org/spideruci/analysis/dynamic/api/IProfiler.java) and overwrite the existing functions. When the functions will be called during the execution of a program is self-intuitive. All we have to do is to overwrite the functions we want and let it output something we want.
+
+
