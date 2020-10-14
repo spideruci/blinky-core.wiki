@@ -78,9 +78,9 @@ This step is rather simple. In the [pom.xml](https://github.com/spideruci/blinky
 ### Write Your Own Blinky Profiler
 The [pom.xml](https://github.com/spideruci/blinky-core/blob/master/pom.xml#L124-L127) also indicate which profiler the blinky is currently using. The default profiler is an empty profiler so it will not have any output. 
 
-The new profiler should extend the [IProfiler](https://github.com/spideruci/blinky-core/blob/master/src/org/spideruci/analysis/dynamic/api/IProfiler.java) and overwrite the existing functions. When the functions will be called during the execution of a program is self-explanatory. All we have to do is to overwrite the functions we want and let it output something we want.
+The new profiler should extend the [IProfiler](https://github.com/spideruci/blinky-core/blob/master/src/org/spideruci/analysis/dynamic/api/IProfiler.java) and overwrite the existing functions. When the functions will be called during the execution of a program is self-explanatory. All we have to do is to overwrite the functions and let it output something we want.
 
-An instance of `TraceEvent` has many different variables. While the variable names are self-explanatory to some extend. It might be a little tricky for a beginner to understand all the meanings. Therefore I uploaded [a simple profiler](https://github.com/spideruci/blinky-core/blob/master/src/org/spideruci/analysis/dynamic/api/CallGrapthGenerator.java) to give you a head start. You can run it and use it as a reference to write your own.
+An instance of `TraceEvent` has many different variables. While the variable names are self-explanatory to some extend, it might be a little tricky for a beginner to understand all the meanings. Therefore I uploaded [a simple profiler](https://github.com/spideruci/blinky-core/blob/master/src/org/spideruci/analysis/dynamic/api/CallGrapthGenerator.java) to give you a head start. You can run it and use it as a reference to write your own.
 
 You should notice that you don't have to rewrite all functions in `IProfiler`. Whether a function will be called is determined by your calling arguments. Also, remember to change the corresponding line in pom.xml to your own profiler file location.
 
