@@ -28,7 +28,7 @@ To install,
 2. Run `mvn install` to deploy Blinky and its dependencies in your local maven repository when using Blinky as a dependency for other projects. This should run all the unit tests in Blinky Core and Util.
 
 The following is a basic structure of using `blinky` as a java-agent with the `java` command, to instrument and profile a system-under-analysis:
-`java -Xbootclasspath/p:/*path to your blinky-core-0.0.1-SNAPSHOT-jar-with-dependencies.jar*/ -javaagent:/*path to your blinky-core-0.0.1-SNAPSHOT-jar-with-dependencies.jar*/=<arguments-to-blinky-java-agent> com.example.SystemUnderAnalysis`.
+`java -Xbootclasspath/p:/*path to your blinky-core-0.0.1-SNAPSHOT-jar-with-dependencies.jar*/ -javaagent:/*path to your blinky-core-0.0.1-SNAPSHOT-jar-with-dependencies.jar*/=<arguments-to-blinky-java-agent> /*your java program*/`.
 
 #### Arguments to Blinky's Java Agent
 `<arguments-to-blinky-java-agent>` could be "0" or "A" or your desired combination of the listed characters e.g. "exl". Arguments will determine whether a corresponding trace event will be monitered. 
@@ -63,7 +63,7 @@ Examples:
 
 More information on the Blinky Arguments can be found in [here](https://github.com/spideruci/blinky/wiki/Execution-Traces) and [here](https://github.com/spideruci/blinky-core/blob/master/src/org/spideruci/analysis/dynamic/Profiler.java#L74-L196). 
 
-For example, if you want Blinky to calculate call depth, the command should be `java -Xbootclasspath/p:/*path to your blinky-core-0.0.1-SNAPSHOT-jar-with-dependencies.jar*/ -javaagent:/*path to your blinky-core-0.0.1-SNAPSHOT-jar-with-dependencies.jar*/=exl,calldepth`.
+For example, if you want Blinky to calculate call depth, the command should be `java -Xbootclasspath/p:/*path to your blinky-core-0.0.1-SNAPSHOT-jar-with-dependencies.jar*/ -javaagent:/*path to your blinky-core-0.0.1-SNAPSHOT-jar-with-dependencies.jar*/=exl,calldepth /*your java program*/`.
 
 You also may need to add ` -noverify` behind the above command to run the code for [these](https://stackoverflow.com/questions/300639/use-of-noverify-when-launching-java-apps) reasons.
 
