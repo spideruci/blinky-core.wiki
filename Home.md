@@ -14,8 +14,53 @@ Blinky has the capability to log the execution of any source- or byte-code instr
 The installation of Blinky is currently based on Maven.
 To install, 
 
-1. Make sure that you have installed Maven (3.6.3) in your device.  
+1. Make sure that you have installed Maven (3.6.3) and Java 8 in your device.  
 2. Clone [blinky-core](https://github.com/spideruci/blinky-core) and [blinky-config](https://github.com/spideruci/blinky-config).
 3. Change into the blinky-config folder and run `mvn package`.
 4. Change into the blinky-core folder and run `mvn package -DskipTests -q`. This should create three Jar files in the target directory under the blinky-core module (check `blink/blinky-core/target`).
 5. If you find blinky-core-0.0.1-SNAPSHOT-jar-with-dependencies.jar in your ./target folder, that would mean you have successfully installed and compiled the blink-core and could start to write your own profiler.
+
+### Usage
+
+(cont. from the installation instructions from above)
+
+1. Use `blinky-core-0.0.1-SNAPSHOT-jar-with-dependencies.jar` for just about anything, like (typically) when using Blinky as a javaagent for instrumenting and profiling software programs that are run with the `java` command.
+2. Run `mvn install` to deploy Blinky and its dependencies in your local maven repository when using Blinky as a dependency for other projects. This should run all the unit tests in Blinky Core and Util.
+
+The following is a basic structure of using `blinky` as a java-agent with the `java` command, to instrument and profile a system-under-analysis:
+`java -Xbootclasspath/p:/*path to your blinky-core-0.0.1-SNAPSHOT-jar-with-dependencies.jar*/ -javaagent:/*path to your blinky-core-0.0.1-SNAPSHOT-jar-with-dependencies.jar*/=<arguments-to-blinky-java-agent> com.example.SystemUnderAnalysis`.
+
+#### Arguments to Blinky's Java Agent
+`0|A|[xile]` ... profiler configuration, to control the kind of traces that are generated  
+- `0` ... no execution tracing
+
+OR
+
+- `x` stands for method e**x**it events;
+- `i` stands for method **i**nvocation events;
+- `l` stands for source **l**ine execution events;
+- `e` stands for method **e**nter events.
+- `v` stands for local **v**ariable instructions, e.g. `ILOAD`, `ISTORE`, etc.
+- `z` stands for **z**ero operand instructions, e.g. `ADD`, `MUL`, `GOTO`, `PUSH`, `POP`, etc.
+- `j` stands for **j**ump instructions, e.g. `IFNULL`
+- `f` stands for **f**ield instructions, e.g. `PUTFIELD`, `GETFIELD`, `PUTSTATIC` and `GETSTATIC`
+- `c` stands for load **c**onstant instructions, e.g. `LDC`, `ICONST_1`, etc
+- `t` stands for **t**ype instructions, e.g. `CHECKCAST`
+- `s` stands for **s**witch instructions, e.g. `TABLESWITCH` and `LOOKUPSWITCH`
+
+OR
+
+- `A` stands for **A**ll of the Above! (use with great caution!)
+
+`whitelist` ... read a selection of classes, a.k.a. whitelist, to ensure that they are instrumented.
+
+
+Examples:
+
+`xle, whitelist` will force the instrumenter to check against the whitelist, and trace method enter exit, and source line execution events.  
+`l` will trace only source line execution events while ignoring the whitelist.  
+`i` will trace only method invocation events while ignoring the whitelist.
+
+More information on the Blinky Arguments can be found in [this](https://github.com/spideruci/blinky-core/blob/master/src/org/spideruci/analysis/dynamic/Profiler.java#L74-L196) method. 
+For example, if you want Blinky to calculate call depth, the command should be `-Xbootclasspath/p:/*path to your blinky-core-0.0.1-SNAPSHOT-jar-with-dependencies.jar*/ -javaagent:/*path to your blinky-core-0.0.1-SNAPSHOT-jar-with-dependencies.jar*/=exl,calldepth`.
+You also may need to add ` -noverify` behind the above command to run the code for [these](https://stackoverflow.com/questions/300639/use-of-noverify-when-launching-java-apps) reasons.
