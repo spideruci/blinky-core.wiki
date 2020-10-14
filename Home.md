@@ -31,7 +31,7 @@ The following is a basic structure of using `blinky` as a java-agent with the `j
 `java -Xbootclasspath/p:/*path to your blinky-core-0.0.1-SNAPSHOT-jar-with-dependencies.jar*/ -javaagent:/*path to your blinky-core-0.0.1-SNAPSHOT-jar-with-dependencies.jar*/=<arguments-to-blinky-java-agent> com.example.SystemUnderAnalysis`.
 
 #### Arguments to Blinky's Java Agent
-`0|A|[xile]` ... profiler configuration, to control the kind of traces that are generated  
+<arguments-to-blinky-java-agent> could be "0" or "A" or your desired combination of the listed characters e.g. "exl". Arguments will determine whether a corresponding trace event will be triggered. 
 - `0` ... no execution tracing
 
 OR
@@ -62,5 +62,10 @@ Examples:
 `i` will trace only method invocation events while ignoring the whitelist.
 
 More information on the Blinky Arguments can be found in [this](https://github.com/spideruci/blinky-core/blob/master/src/org/spideruci/analysis/dynamic/Profiler.java#L74-L196) method. 
+
 For example, if you want Blinky to calculate call depth, the command should be `-Xbootclasspath/p:/*path to your blinky-core-0.0.1-SNAPSHOT-jar-with-dependencies.jar*/ -javaagent:/*path to your blinky-core-0.0.1-SNAPSHOT-jar-with-dependencies.jar*/=exl,calldepth`.
+
 You also may need to add ` -noverify` behind the above command to run the code for [these](https://stackoverflow.com/questions/300639/use-of-noverify-when-launching-java-apps) reasons.
+
+**Attention**: The default profiler(the file that actually generates output) is an [empty profiler](https://github.com/spideruci/blinky-core/blob/master/src/org/spideruci/analysis/dynamic/api/EmptyProfiler.java). So there will only be 2 lines of meaningless output generated.
+ 
