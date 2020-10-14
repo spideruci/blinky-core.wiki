@@ -14,7 +14,7 @@ Blinky has the capability to log the execution of any source- or byte-code instr
 The installation of Blinky is currently based on Maven.
 To install, 
 
-1. Make sure that you have installed Maven (3.3.3) in your device.  
+1. Make sure that you have installed Maven (3.6.3) in your device.  
 2. Clone [blinky-core](https://github.com/spideruci/blinky-core) and [blinky-config](https://github.com/spideruci/blinky-config).
 3. Change into the blinky-config folder and run `mvn package`.
 4. Change into the blinky-core folder and run `mvn package -DskipTests -q`. This should create three Jar files in the target directory under the blinky-core module (check `blink/blinky-core/target`).
