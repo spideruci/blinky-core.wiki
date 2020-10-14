@@ -31,7 +31,7 @@ The following is a basic structure of using `blinky` as a java-agent with the `j
 `java -Xbootclasspath/p:/*path to your blinky-core-0.0.1-SNAPSHOT-jar-with-dependencies.jar*/ -javaagent:/*path to your blinky-core-0.0.1-SNAPSHOT-jar-with-dependencies.jar*/=<arguments-to-blinky-java-agent> com.example.SystemUnderAnalysis`.
 
 #### Arguments to Blinky's Java Agent
-<arguments-to-blinky-java-agent> could be "0" or "A" or your desired combination of the listed characters e.g. "exl". Arguments will determine whether a corresponding trace event will be triggered. 
+**<arguments-to-blinky-java-agent>** could be "0" or "A" or your desired combination of the listed characters e.g. "exl". Arguments will determine whether a corresponding trace event will be triggered. 
 - `0` ... no execution tracing
 
 OR
