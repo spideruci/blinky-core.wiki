@@ -17,7 +17,7 @@ To install,
 1. Make sure that you have installed Maven (3.6.3) and Java 8 in your device.  
 2. Clone [blinky-core](https://github.com/spideruci/blinky-core) and [blinky-config](https://github.com/spideruci/blinky-config).
 3. Change into the blinky-config folder and run `mvn package`.
-4. Change into the blinky-core folder and run `mvn package -DskipTests -q`. This should create three Jar files in the target directory under the blinky-core module (check `blink/blinky-core/target`).
+4. Change into the blinky-core folder and run `mvn package`. This should create three Jar files in the target directory under the blinky-core module (check `blink/blinky-core/target`).
 5. If you find blinky-core-0.0.1-SNAPSHOT-jar-with-dependencies.jar in your ./target folder, that would mean you have successfully installed and compiled the blink-core and could start to write your own profiler.
 
 ### Usage
@@ -78,6 +78,10 @@ This step is rather simple. In the [pom.xml](https://github.com/spideruci/blinky
 ### Write Your Own Blinky Profiler
 The [pom.xml](https://github.com/spideruci/blinky-core/blob/master/pom.xml#L124-L127) also indicate which profiler the blinky is currently using. The default profiler is an empty profiler so it will not have any output. 
 
-The new profiler should extend the [IProfiler](https://github.com/spideruci/blinky-core/blob/master/src/org/spideruci/analysis/dynamic/api/IProfiler.java) and overwrite the existing functions. When the functions will be called during the execution of a program is self-intuitive. All we have to do is to overwrite the functions we want and let it output something we want.
+The new profiler should extend the [IProfiler](https://github.com/spideruci/blinky-core/blob/master/src/org/spideruci/analysis/dynamic/api/IProfiler.java) and overwrite the existing functions. When the functions will be called during the execution of a program is self-explanatory. All we have to do is to overwrite the functions we want and let it output something we want.
 
+An instance of `TraceEvent` has many different variables. While the variable names are self-explanatory to some extend. It might be a little tricky for a beginner to understand all the meanings. Therefore I uploaded [a simple profiler](https://github.com/spideruci/blinky-core/blob/master/src/org/spideruci/analysis/dynamic/api/CallGrapthGenerator.java) to give you a head start. You can run it and use it as a reference to write your own.
 
+You should notice that you don't have to rewrite all functions in `IProfiler`. Whether a function will be called is determined by your calling arguments. Also, remember to change the corresponding line in pom.xml to your own profiler file location.
+
+**Attention**: blinky-core needs to be recompiled whenever the source code is changed. To ignore the test cases and make the compiling process faster, use `mvn package -DskipTests -q`.
