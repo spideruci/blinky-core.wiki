@@ -17,7 +17,7 @@ To install,
 1. Make sure that you have installed Maven (3.6.3) and Java 8 in your device.  
 2. Clone [blinky-core](https://github.com/spideruci/blinky-core) and [blinky-config](https://github.com/spideruci/blinky-config).
 3. Change into the blinky-config folder and run `mvn package`.
-4. Change into the blinky-core folder and run `mvn package`. This should create three Jar files in the target directory under the blinky-core module (check `blink/blinky-core/target`).
+4. Change into the blinky-core folder and run `mvn package`. This should create three JAR files in the target directory under the blinky-core module (check `./blinky-core/target`).
 5. If you find blinky-core-0.0.1-SNAPSHOT-jar-with-dependencies.jar in your ./target folder, that would mean you have successfully installed and compiled the blink-core and could start to write your own profiler.
 
 ### Usage
@@ -93,7 +93,7 @@ To use Blinky test your own program in Eclipse, you could:
 2. Click 'Run as'
 3. Click 'Run configuration'
 4. Choose the 'Arguments' tab
-5. Add the correct arguments to 'VM argument' section. e.g. "-Xbootclasspath/p:/*path to your blinky-core-0.0.1-SNAPSHOT-jar-with-dependencies.jar*/ -javaagent:/*path to your blinky-core-0.0.1-SNAPSHOT-jar-with-dependencies.jar*/=exl,calldepth -noverify"
+5. Add the correct arguments to 'VM argument' section. e.g. `-Xbootclasspath/p:/*path to your blinky-core-0.0.1-SNAPSHOT-jar-with-dependencies.jar*/ -javaagent:/*path to your blinky-core-0.0.1-SNAPSHOT-jar-with-dependencies.jar*/=exl,calldepth -noverify`
 6. Click 'Apply' and run the program
 
 The steps should be similar to other IDE.
