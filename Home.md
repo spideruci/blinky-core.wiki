@@ -15,10 +15,11 @@ The installation of Blinky is currently based on Maven.
 To install, 
 
 1. Make sure that you have installed Maven (3.6.3) and Java 8 in your device.  
-2. Clone [blinky-core](https://github.com/spideruci/blinky-core) and [blinky-config](https://github.com/spideruci/blinky-config).
-3. Change into the blinky-config folder and run `mvn package` and `mvn install`.
-4. Change into the blinky-core folder and run `mvn package`. This should create three JAR files in the target directory under the blinky-core module (check `./blinky-core/target`).
-5. If you find blinky-core-0.0.1-SNAPSHOT-jar-with-dependencies.jar in your ./target folder, that would mean you have successfully installed and compiled the blink-core and could start to write your own profiler.
+2. Clone [blinky-util](https://github.com/spideruci/blinky-util) [blinky-core](https://github.com/spideruci/blinky-core) and [blinky-config](https://github.com/spideruci/blinky-config).
+3. Change into the blinky-util folder and run `mvn package -DskipTests -q` and `mvn install`.
+4. Change into the blinky-config folder and run `mvn package -DskipTests -q` and `mvn install`.
+5. Change into the blinky-core folder and run `mvn package -DskipTests -q`. This should create three JAR files in the target directory under the blinky-core module (check `./blinky-core/target`).
+6. If you find blinky-core-0.0.1-SNAPSHOT-jar-with-dependencies.jar in your ./target folder, that would mean you have successfully installed and compiled the blink-core and could start to write your own profiler.
 
 ### Usage
 
