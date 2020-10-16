@@ -98,3 +98,9 @@ To use Blinky test your own program in Eclipse, you could:
 6. Click 'Apply' and run the program
 
 The steps should be similar to other IDE.
+
+### Troubleshooting
+1. "Failed to execute goal [TEST] on project [PROJECT]: there are test failures." 
+- FIX: run the command `mvn package -DskipTests -q`
+2. "Failed to execute goal on project [PROJECT]: Could not resolve dependencies for project org.spideruci.analysis:blinky-core:jar:0.0.1-SNAPSHOT: Could not find artifact org.spideruci.analysis.util:blinky-util:jar:0.0.1-SNAPSHOT"
+- FIX: clone [blinky-util](https://github.com/spideruci/blinky-util). Run `mvn compile`, `mvn package -DskipTests -q`, and `mvn install`
