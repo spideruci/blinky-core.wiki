@@ -55,6 +55,9 @@ OR the combination of
 
 `whitelist` ... read a selection of classes, a.k.a. whitelist, to ensure that they are instrumented.
 
+`entry-method` ... name of method that the profiler should start/end the trace collection at.
+`entry-class` ... fully qualified name of the class for the `entry-method`. Providing this argument without `entry-method` is a bad idea.
+
 
 Examples:
 
