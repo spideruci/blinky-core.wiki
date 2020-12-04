@@ -53,9 +53,8 @@ OR the combination of
 - `t` stands for **t**ype instructions, e.g. `CHECKCAST`
 - `s` stands for **s**witch instructions, e.g. `TABLESWITCH` and `LOOKUPSWITCH`
 
-`whitelist` ... read a selection of classes, a.k.a. whitelist, to ensure that they are instrumented.
-
-`entry-method` ... name of method that the profiler should start/end the trace collection at.
+`whitelist` ... read a selection of classes, a.k.a. whitelist, to ensure that they are instrumented.  
+`entry-method` ... name of method that the profiler should start/end the trace collection at.  
 `entry-class` ... fully qualified name of the class for the `entry-method`. Providing this argument without `entry-method` is a bad idea.
 
 
